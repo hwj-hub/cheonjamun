@@ -336,6 +336,29 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)!
 @media (max-width:560px){.abt thead{display:none}.abt tr{display:grid;grid-template-columns:44px 1fr 1fr}.abt td{border-width:0 0 1px;padding:7px 6px}.abt td:not(:last-child){border:0;padding-bottom:0}.abt td:last-child{grid-column:2/4;color:var(--muted)}.abt td:nth-child(3)::before{content:'다른 책 ';font-size:11.5px;color:var(--muted)}}
 @media (max-width:480px){#dkN i,#dkO{display:none}#dkW span{display:block;overflow:hidden;text-overflow:ellipsis}#dkW span+span::before{content:none}#dock{gap:8px;padding:8px}#dkG{width:60px;height:60px}.dkb{gap:3px}.dkb .btn{min-width:42px;padding:3px;font-size:16px}.setr{gap:6px 8px;margin-bottom:9px}.setr .chips{gap:5px}.setr .chip{font-size:12.5px;padding:6px 10px;min-height:38px}#dkW{font-size:12px;letter-spacing:-.5px;line-height:1.45}#cH .chip,#cTx{padding:6px 9px}.setr{gap:6px 5px}}
 @media (max-width:350px){#dock{gap:6px;padding:8px}#dkG{width:52px;height:52px}.dkb{gap:3px}.dkb .btn{min-width:36px;padding:2px;font-size:15px}.ks{font-size:12px}.cph .mini{padding:6px 8px}.rd{font-size:13.5px}}
+/* 가락 암송 */
+#cG{margin:0 0 12px;padding:10px 10px 1px;border-radius:14px;background:var(--card2);border:1.5px solid var(--line)}
+#cG[hidden]{display:none}
+#cG .chip{background:var(--card)}#cG .chip.on{background:color-mix(in srgb,var(--accent) 11%,var(--card))}
+#cG p{margin:0 0 9px;font-size:13px;color:var(--muted)}#cG a{color:var(--accent);font-weight:700;display:inline-block;padding:10px 4px;margin:-10px 0}
+#gp{display:none;flex:1 1 auto;min-width:0}
+#dock.sing>:not(#gp){display:none}#dock.sing #gp{display:block}
+#dock.sing{border-color:color-mix(in srgb,var(--hot) 60%,var(--line))}
+.gph{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px;font-size:14px;font-weight:700}
+.gph b{color:var(--accent)}#dock.me .gph span{color:var(--ok);font-weight:800}
+#gpS{padding:6px 12px;min-height:42px;flex:none}
+.gpb{display:grid;grid-template:repeat(3,25px)/18px repeat(4,minmax(0,1.75fr) minmax(0,1fr));gap:0 3px;align-items:center;background:linear-gradient(var(--line),var(--line)) 20px 12px/100% 1px no-repeat,linear-gradient(var(--line),var(--line)) 20px 37px/100% 1px no-repeat,linear-gradient(var(--line),var(--line)) 20px 62px/100% 1px no-repeat}
+.gpb i{grid-column:1;font-style:normal;font-size:12px;font-weight:700;color:var(--muted)}
+.gpb span{position:relative;display:flex;align-items:center;justify-content:center;height:23px;border-radius:7px;font-size:12.5px;font-weight:700;letter-spacing:-.04em;white-space:nowrap;background:var(--card2);box-shadow:inset 0 0 0 1px var(--rule)}
+.gpb .e{font-size:14px;font-weight:800;color:var(--accent)}
+.gpb .h{width:max-content;min-width:100%;padding:0 4px;justify-self:center}.gpb .j0,.gpb .j2{justify-self:start}.gpb .j3{justify-self:end}
+.gpb .l{font-size:12px;letter-spacing:-.07em}
+.gpb u{position:absolute;right:-3px;top:-7px;text-decoration:none;font-size:11px;line-height:1;color:var(--accent)}
+.gpb .past{opacity:.5}
+.gpb .on{background:var(--hot);color:var(--card);box-shadow:none;transform:scale(1.08);z-index:1}
+#dock.me .gpb .on{background:var(--ok)}
+#gpX{display:grid;gap:12px;margin:14px 0}
+@media (min-width:900px){#gpX{grid-template-columns:1fr 1fr;gap:18px}}
 </style>
 </head>
 <body>
@@ -361,12 +384,17 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)!
     <div id="cP"></div>
     <div id="cNav"><button class="btn" id="cB" type="button" aria-label="앞 다섯 구절">‹</button><select id="cS" aria-label="구절 고르기"></select><button class="btn" id="cN" type="button" aria-label="다음 다섯 구절">›</button></div>
     <div class="setr"><div class="chips" id="cH"><button class="chip" type="button" data-v="no">다 보기</button><button class="chip" type="button" data-v="hun">뜻·음 가리기</button><button class="chip" type="button" data-v="chr">한자 가리기</button></div><button class="chip" id="cTx" type="button">풀이</button></div>
-    <div class="setr"><button class="btn" id="cPl" type="button">▶ 이어 듣기</button><div class="chips" id="cE"><button class="chip" type="button" data-v="h">하늘 천, 땅 지</button><button class="chip" type="button" data-v="e">천지현황</button></div></div>
+    <div class="setr"><button class="btn" id="cPl" type="button">▶ 이어 듣기</button><div class="chips" id="cE"><button class="chip" type="button" data-v="h">하늘 천, 땅 지</button><button class="chip" type="button" data-v="e">천지현황</button><button class="chip" type="button" data-v="g">♪ 가락으로</button></div></div>
+    <div id="cG" hidden>
+      <div class="setr"><div class="chips" id="gSp"><button class="chip" type="button" data-v="0.8">느리게</button><button class="chip" type="button" data-v="1">보통</button><button class="chip" type="button" data-v="1.25">빠르게</button></div><div class="chips"><button class="chip" type="button" id="gDr">북장단</button><button class="chip" type="button" id="gMe">따라 읽기</button></div></div>
+      <p>옛 천자풀이처럼 미·라·도 세 음으로 읊어요. AI로 만든 목소리예요. <a href="#gaCard">가락 이야기</a></p>
+    </div>
     <div class="prog"><span id="cDn"></span><div><i id="cBar"></i></div></div>
     <p id="cHn" aria-live="polite"></p>
     <div id="kana"></div>
     <div class="nav2"><button class="btn" id="cB2" type="button">‹ 이전</button><span id="cQ"></span><button class="btn" id="cN2" type="button">다음 ›</button></div>
     <div id="dock">
+      <div id="gp"><div class="gph"><span id="gpT" aria-live="off"></span><button class="btn" id="gpS" type="button">■ 멈추기</button></div><div id="gpB"></div></div>
       <button id="dkG" type="button" aria-label="쓰는 순서 다시 보기"></button>
       <div class="dt" aria-live="polite"><div id="dkN"></div><div id="dkW"></div><div id="dkO"></div></div>
       <div class="dkb"><button class="btn" id="dkS" type="button" aria-label="소리 듣기">🔊</button><button class="btn" id="dkP" type="button" aria-label="따라 쓰기로 가기">✍️</button><button class="btn" id="dkC" type="button">＋</button></div>
@@ -471,11 +499,24 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)!
   <h2>이렇게 외우면 덜 잊어요</h2>
   <ol>
     <li><b>하루 한 구절</b> — 여덟 글자씩이면 125일, 두 구절이면 두 달 남짓이에요.</li>
-    <li><b>소리부터</b> — 「이어 듣기」를 켜고 「하늘 천, 땅 지, 검을 현, 누를 황」을 소리 내어 따라 하세요.</li>
+    <li><b>소리부터</b> — 「이어 듣기」를 켜고 「하늘 천, 땅 지, 검을 현, 누를 황」을 소리 내어 따라 하세요. 「♪ 가락으로」를 고르면 가락에 얹어 외울 수 있어요.</li>
     <li><b>가리고 떠올리기</b> — 「뜻·음 가리기」를 켜고 한자만 보면서 답을 말한 뒤 칸을 눌러 확인하세요.</li>
     <li><b>퀴즈로 마무리</b> — 「지금 보는 구절」로 풀면 틀린 글자가 모여요. 다음 날 「자주 틀린 글자」부터 풀어 보세요.</li>
     <li><b>외웠어요 표시</b> — 구절마다 눌러 두면 125구절 가운데 어디까지 왔는지 막대로 보여요.</li>
   </ol>
+</section>
+
+<section class="card" id="gaCard">
+  <h2>옛 서당처럼 가락으로 외우기</h2>
+  <p>서당에서는 천자문을 눈으로만 읽지 않고 「하늘 천, 따 지」 하고 소리 내어 읊었어요. 선생님이 먼저 읽으면 아이들이 따라 했고, 글자마다 뜻과 음이 같은 박자로 되풀이되어 노래처럼 외워졌어요.</p>
+  <p>국악사전은 배우려고 읊는 천자풀이를 「미·라·도」 세 음으로 된 짧은 네 박 가락이 되풀이되는 소리로 설명해요. 이 표의 가락도 그 설명을 따랐어요. 한 박에 뜻, 다음 박에 음을 놓고 네 글자가 한 마디예요.</p>
+  <div id="gpX"></div>
+  <ol>
+    <li><b>듣기</b> — 「♪ 가락으로」를 고르고 「이어 듣기」를 누르세요. 지금 읊는 글자와 소리 높이가 화면 아래에 보여요.</li>
+    <li><b>따라 읽기</b> — 켜 두면 네 글자를 들려준 뒤 같은 길이만큼 비워 줘요. 작은 가락 소리에 맞춰 이어 읊으세요.</li>
+    <li><b>한 구절만</b> — 구절 옆 🔊를 누르면 그 구절만 읊어요. 어려운 구절은 「느리게」로 들어 보세요.</li>
+  </ol>
+  <p class="cpn">읊는 가락은 사람과 고장마다 조금씩 달라서 하나로 정해진 악보는 없어요. 여기서는 설명에 맞춰 가락을 새로 지었고, 「땅 지」처럼 요즘 뜻과 음으로 읽어요.</p>
 </section>
 
 <section class="card">
@@ -545,7 +586,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)!
 "use strict";
 /* ════════════════════════════════════════════════════════════
    천자문 — 라이브러리 없이 순수 JS, 서버 없음
-   표 125구절 · 이어 듣기 · 외우기 퀴즈 · 따라 쓰기 · A4 쓰기 연습장·시험지 · 이름·글자 찾기
+   표 125구절 · 이어 듣기 · 가락 암송(audio/) · 외우기 퀴즈 · 따라 쓰기 · A4 쓰기 연습장·시험지 · 이름·글자 찾기
    외운 구절·자주 틀린 글자·보던 쪽은 이 브라우저(localStorage)에만 남는다
    ════════════════════════════════════════════════════════════ */
 const $ = id => document.getElementById(id);
@@ -841,7 +882,7 @@ const HINT = { hun: '뜻과 음을 떠올린 뒤 칸을 누르면 답이 보여�
 const pageLines = () => LINES.slice(ST.pg * PG, ST.pg * PG + PG);
 const cellHTML = (c, small) => '<button type="button" class="kc' + (ST.cur === c.i && !small ? ' on' : '') + (SEE.has(c.i) ? ' see' : '') + '" data-i="' + c.i + '" aria-label="' + c.c + ' ' + c.full + '">' + (small ? '' : '<em>' + (c.i + 1) + '</em>') + '<span class="kg">' + glyph(c.i) + '</span><span class="ks">' + c.hun + ' <b>' + c.eum + '</b></span></button>';
 function drawChart() {
-  chipOn($('cH'), ST.hide); chipOn($('cE'), ST.eum);
+  chipOn($('cH'), ST.hide); drawEum();
   $('cTx').classList.toggle('on', ST.tx); $('cTx').setAttribute('aria-pressed', ST.tx);
   $('cP').querySelectorAll('.chip').forEach(b => { const p = PARTS.find(q => q[0] === b.dataset.v), on = ST.pg * PG < p[3] && ST.pg * PG + PG > p[2]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   $('cS').value = String(ST.pg); $('cB').disabled = $('cB2').disabled = !ST.pg; $('cN').disabled = $('cN2').disabled = ST.pg === PAGES - 1; $('cQ').textContent = (ST.pg + 1) + ' / ' + PAGES + '쪽';
@@ -894,9 +935,10 @@ function pick(i, sound) {
 }
 /* 이어 듣기 — 칸을 따라가며 읽고, 쪽이 끝나면 다음 쪽으로 넘어간다 */
 const CT = { on: false, i: 0, no: 0 };
-function chantStop() { if (!CT.on) return; CT.on = false; CT.no++; try { speechSynthesis.cancel(); } catch (e) { /* 무시 */ } $('cPl').textContent = '▶ 이어 듣기'; $('cPl').classList.remove('on'); $('kana').querySelectorAll('.say').forEach(b => b.classList.remove('say')); }
+function chantStop() { if (!CT.on) return; CT.on = false; CT.no++; sgStop(); try { speechSynthesis.cancel(); } catch (e) { /* 무시 */ } $('cPl').textContent = '▶ 이어 듣기'; $('cPl').classList.remove('on'); $('kana').querySelectorAll('.say').forEach(b => b.classList.remove('say')); }
 function chant(from, to) {
-  chantStop(); if (!VO.v && !pickVoice()) { toast(NOVOICE, 4200); return; }
+  chantStop(); if (ST.eum === 'g') { try { speechSynthesis.cancel(); } catch (e) { /* 무시 */ } sing(from >> 3, Math.min(to, 1000) >> 3); return; }
+  if (!VO.v && !pickVoice()) { toast(NOVOICE + ' 「♪ 가락으로」는 지금 바로 들을 수 있어요.', 5200); return; }
   CT.on = true; CT.i = from; const no = ++CT.no; $('cPl').textContent = '■ 멈추기'; $('cPl').classList.add('on'); try { speechSynthesis.cancel(); } catch (e) { /* 무시 */ }
   const by = ST.eum === 'e' ? 4 : 1;                       /* 소리만 읽을 때는 네 글자를 한 숨에 */
   const next = () => {
@@ -910,6 +952,7 @@ function chant(from, to) {
   next();
 }
 function initChart() {
+  initChant();
   const S = store('chart'); if (S) ['pg', 'tx', 'eum'].forEach(k => { if (k in S) ST[k] = S[k]; }); ST.pg = clamp(ST.pg | 0, 0, PAGES - 1); ST.cur = ST.pg * PG * 8;
   $('cP').innerHTML = PARTS.map((p, i) => '<button class="chip" type="button" data-v="' + p[0] + '">' + p[1] + ' <i>' + (p[2] + 1) + '~' + p[3] + '</i></button>').join('');
   $('cS').innerHTML = Array.from({ length: PAGES }, (_, i) => '<option value="' + i + '">' + (i * PG + 1) + '~' + (i * PG + PG) + '구절 · ' + LINES[i * PG].rd.split(' ')[0] + '</option>').join('');
@@ -917,7 +960,7 @@ function initChart() {
   $('cS').addEventListener('change', () => { chantStop(); goPage(+$('cS').value); });
   [['cB', -1], ['cN', 1], ['cB2', -1], ['cN2', 1]].forEach(a => $(a[0]).addEventListener('click', () => { chantStop(); goPage(ST.pg + a[1]); if (/2$/.test(a[0])) $('cNav').scrollIntoView({ block: 'start' }); }));
   $('cH').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; ST.hide = b.dataset.v; SEE.clear(); drawChart(); });
-  $('cE').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; const on = CT.on; chantStop(); ST.eum = b.dataset.v; keepChart(); chipOn($('cE'), ST.eum); if (on) chant(ST.pg * PG * 8, 1000); });
+  $('cE').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; const on = CT.on; chantStop(); ST.eum = b.dataset.v; keepChart(); drawEum(); if (on) chant(ST.pg * PG * 8, 1000); });
   $('cTx').addEventListener('click', () => { ST.tx = !ST.tx; keepChart(); drawChart(); });
   $('cPl').addEventListener('click', () => { if (CT.on) chantStop(); else chant(ST.pg * PG * 8, 1000); });
   $('kana').addEventListener('click', e => {
@@ -976,6 +1019,173 @@ function initWrite() {
   $('wA').addEventListener('click', async () => { setWrite(WR.ch); WR.busy = true; const ch = WR.ch, id = (B._an || 0) + 1; await animate(B, ch, .9, GRID); await sleep(500); if (B._an === id && WR.busy) setWrite(ch); });
   $('wP').addEventListener('click', () => pick((WR.ch + 999) % 1000, false)); $('wX').addEventListener('click', () => pick((WR.ch + 1) % 1000, false));
   setWrite(ST.cur);
+}
+
+/* ════════════════════════════════════════════════════════════
+   가락 암송 — 미·라·도 세 음, 네 박 가락으로 읊는 소리(audio/chant_01~25.mp3)에 북장단을 맞춘다
+   한 박에 뜻, 다음 박에 음. 소리판 하나 = 다섯 구절(한 쪽), 한 구절 = 16박. 소리는 _src/audio/make_chant.py 로 만든다
+   ════════════════════════════════════════════════════════════ */
+const CHANT = {"v": "ee7600c9", "beat": 0.6, "lead": 0.5, "la": 48};                               /* 빌드가 넣는다: 판 번호·한 박(초)·딸깍 소리부터 첫 박까지(초)·라의 높이 */
+const PRE = .15;                                           /* 첫소리(ㅊ·ㅎ…)는 박보다 먼저 나온다 */
+const SG = { on: false, ctx: null, bus: null, pages: new Map(), lines: new Map(), src: [], q: [], L: 0, to: 0, sp: 1, dr: true, me: false, kit: null, out: null, wl: null };
+const TUNE = (j, last) => [['라', '도'], ['라', '미'], ['미라', '도'], ['라', last ? '라' : '도라']][j];
+const NOTE = { 미: -5, 라: 0, 도: 3 };
+/* 가락판 — 네 글자의 뜻과 음을 소리 높이(도·라·미)에 맞춰 놓는다 */
+function strip(L, h) {
+  const C = lineChars(L).slice(h * 4, h * 4 + 4);
+  return '<div class="gpb" aria-hidden="true"><i>도</i><i>라</i><i>미</i>' + C.map((c, j) => TUNE(j, h === 1).map((n, k) => {
+    const s = k ? c.eum : c.hun, m = !k && s.length < 2 ? '라' : n;
+    return '<span class="' + (k ? 'e' : 'h j' + j + (s.length > 3 ? ' l' : '')) + '" style="grid-area:' + ('도라미'.indexOf(m[0]) + 1) + '/' + (j * 2 + k + 2) + '">' + s + (m.length > 1 ? '<u>' + (m === '미라' ? '↗' : '↘') + '</u>' : '') + '</span>';
+  }).join('')).join('') + '</div>';
+}
+function sgCtx() {                                         /* 누른 그 순간에 불러야 휴대폰에서 소리가 난다 */
+  if (!SG.ctx) {
+    const A = window.AudioContext || window.webkitAudioContext; if (!A) return null;
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* 무시 */ }
+    try { SG.ctx = new A(); } catch (e) { return null; }
+  }
+  try { const p = SG.ctx.resume(); if (p && p.catch) p.catch(() => {}); const s = SG.ctx.createBufferSource(); s.buffer = SG.ctx.createBuffer(1, 1, SG.ctx.sampleRate); s.connect(SG.ctx.destination); s.start(); } catch (e) { /* 무시 */ }
+  return SG.ctx;
+}
+/* 목소리와 북이 겹칠 때 찌그러지지 않게 눌러 준다 */
+function sgOut(c) {
+  if (SG.out) return SG.out;
+  const d = SG.out = c.createDynamicsCompressor(); d.threshold.value = -9; d.knee.value = 6; d.ratio.value = 12; d.attack.value = .002; d.release.value = .12; d.connect(c.destination); return d;
+}
+/* 한 쪽(다섯 구절) 소리를 받아 풀고, 맨 앞의 작은 딸깍 소리로 첫 박의 자리를 찾는다(기기마다 앞에 붙는 빈 시간이 다르다) */
+function sgPage(p) {
+  if (SG.pages.has(p)) return SG.pages.get(p);
+  const job = (async () => {
+    const r = await fetch('audio/chant_' + String(p + 1).padStart(2, '0') + '.mp3?v=' + CHANT.v); if (!r.ok) throw new Error('http ' + r.status);
+    const b = await SG.ctx.decodeAudioData(await r.arrayBuffer()), d = b.getChannelData(0), n = Math.min(d.length, b.sampleRate * .35 | 0);
+    let at = 0; for (let i = 1; i < n; i++) if (Math.abs(d[i]) > Math.abs(d[at])) at = i;
+    return { d, sr: b.sampleRate, t0: at / b.sampleRate + CHANT.lead };
+  })();
+  SG.pages.set(p, job); job.catch(() => SG.pages.delete(p));
+  while (SG.pages.size > 3) SG.pages.delete(SG.pages.keys().next().value);
+  return job;
+}
+/* 빠르기만 바꾸고 소리 높이는 그대로(겹쳐 잇기). s 배 빠르게 */
+function stretch(x, s, sr) {
+  const H = Math.round(sr * .02), N = H * 2, R = Math.round(sr * .009), out = new Float32Array(Math.ceil(x.length / s) + N), W = new Float32Array(N);
+  for (let i = 0; i < N; i++) W[i] = .5 - .5 * Math.cos(2 * Math.PI * i / N);
+  let prev = 0;
+  for (let k = 0; k * H < x.length / s; k++) {
+    let a = Math.round(k * H * s);
+    if (k) {
+      const c = prev + H; let best = -1e9, ba = a;
+      for (let d = -R; d <= R; d += 3) { const q = a + d; if (q < 0) continue; let v = 0, e = 1e-6; for (let i = 0; i < N; i += 5) { const y = x[q + i] || 0; v += y * (x[c + i] || 0); e += y * y; } v /= Math.sqrt(e); if (v > best) { best = v; ba = q; } }
+      a = ba;
+    }
+    for (let i = 0, o = k * H; i < N; i++) out[o + i] += (x[a + i] || 0) * (k || i >= H ? W[i] : 1);
+    prev = a;
+  }
+  return out.subarray(0, Math.ceil(x.length / s));
+}
+async function sgLine(L) {                                 /* 한 구절의 소리(첫 박 앞 PRE 초부터) */
+  const key = L + '|' + SG.sp, sp = SG.sp; if (SG.lines.has(key)) return SG.lines.get(key);
+  const P = await sgPage(Math.floor(L / PG)), a = Math.round((P.t0 + (L % PG) * 16 * CHANT.beat - PRE) * P.sr), d = P.d.slice(a, a + Math.round(16 * CHANT.beat * P.sr)), e = Math.round(P.sr * .012);
+  for (let i = 0; i < e; i++) { d[i] *= i / e; d[d.length - 1 - i] *= i / e; }
+  const y = sp === 1 ? d : stretch(d, sp, P.sr), b = SG.ctx.createBuffer(1, y.length, P.sr); b.getChannelData(0).set(y);
+  SG.lines.set(key, b); while (SG.lines.size > 4) SG.lines.delete(SG.lines.keys().next().value);
+  return b;
+}
+function sgKit() {                                         /* 북(쿵)과 테두리(딱) 소리를 그 자리에서 만든다 */
+  if (SG.kit) return SG.kit;
+  const sr = SG.ctx.sampleRate, mk = (sec, f) => { const b = SG.ctx.createBuffer(1, sec * sr | 0, sr), d = b.getChannelData(0); let z = 0; for (let i = 0; i < d.length; i++) { const t = i / sr, n = Math.random() * 2 - 1; z += (n - z) * .25; d[i] = f(t, z, n - z) * Math.min(1, (d.length - i) / (sr * .02)); } return b; };
+  const S = (f, t) => Math.sin(2 * Math.PI * f * t);
+  return SG.kit = { k: mk(.4, (t, lo) => .8 * Math.sin(2 * Math.PI * (82 * t + 2.2 * (1 - Math.exp(-t / .03)))) * Math.exp(-t / .12) + .34 * S(196, t) * Math.exp(-t / .06) + .7 * lo * Math.exp(-t / .012)),
+    t: mk(.1, (t, lo, hi) => (.5 * hi + .4 * S(1150, t) + .3 * S(720, t)) * Math.exp(-t / .014)) };
+}
+const BEATS = [[0, 'k', .42], [1, 't', .2], [5 / 3, 't', .1], [2, 'k', .26], [3, 't', .22], [11 / 3, 't', .11]];
+function sgHit(k, t, v) { const s = SG.ctx.createBufferSource(), g = SG.ctx.createGain(); s.buffer = sgKit()[k]; g.gain.value = v; s.connect(g); g.connect(SG.bus); s.start(t); SG.src.push(s); }
+function sgDrum(t, b, n) { if (SG.dr) for (let i = 0; i < n; i += 4) BEATS.forEach(h => sgHit(h[1], t + (i + h[0]) * b, h[2])); }
+function sgGuide(L, h, t, b) {                             /* 따라 읽을 차례에 작게 깔아 주는 가락(한 옥타브 위) */
+  const o = SG.ctx.createOscillator(), g = SG.ctx.createGain(); o.type = 'triangle'; o.connect(g); g.connect(SG.bus); g.gain.value = 0;
+  lineChars(L).slice(h * 4, h * 4 + 4).forEach((c, j) => TUNE(j, h === 1).forEach((n, k) => {
+    const m = !k && c.hun.length < 2 ? '라' : n, at = t + (j * 2 + k) * b, len = b * (k ? .8 : .88);
+    [...m].forEach((q, i) => o.frequency.setTargetAtTime(440 * Math.pow(2, (CHANT.la + 12 + NOTE[q] - 69) / 12), at + i * len / 2, .012));
+    g.gain.setTargetAtTime(.085, at, .02); g.gain.setTargetAtTime(0, at + len, .03);
+  }));
+  o.start(t); o.stop(t + 8 * b); SG.src.push(o);
+}
+function sgVoice(buf, t, from, len) {
+  const s = SG.ctx.createBufferSource(), g = SG.ctx.createGain(), pre = PRE / SG.sp; s.buffer = buf; s.connect(g); g.connect(SG.bus);
+  g.gain.setValueAtTime(0, t - pre); g.gain.linearRampToValueAtTime(1, t - pre + .012); g.gain.setValueAtTime(1, t - pre + len - .015); g.gain.linearRampToValueAtTime(0, t - pre + len);
+  s.start(t - pre, from, len); SG.src.push(s);
+}
+const SGFAIL = '가락 소리를 받지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.';
+async function sing(from, to) {                            /* from~to 는 구절 번호(0부터, to 는 빼고) */
+  const ctx = sgCtx(); if (!ctx) { toast('이 브라우저에서는 가락 소리를 낼 수 없어요. 크롬이나 사파리로 열어 주세요.', 4200); return; }
+  CT.on = SG.on = true; const no = ++CT.no, live = () => CT.no === no, b = CHANT.beat / SG.sp, st = ctx.currentTime;
+  SG.L = from; SG.to = to; SG.q = []; SG.src = []; SG.col = -1; SG.now = null;
+  SG.bus = ctx.createGain(); SG.bus.gain.value = 1.6; SG.bus.connect(sgOut(ctx));
+  $('cPl').textContent = '■ 멈추기'; $('cPl').classList.add('on'); $('dock').classList.add('sing'); $('gpT').textContent = '소리를 준비하고 있어요…'; $('gpB').innerHTML = strip(from, 0);
+  try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(w => { if (live()) SG.wl = w; else w.release(); }).catch(() => {}); } catch (e) { /* 무시 */ }
+  let t = 0;
+  try {
+    for (let L = from; L < to; L++) {
+      const buf = await sgLine(L); if (!live()) return;
+      for (let w = 0; ctx.state !== 'running' && w < 25; w++) { await sleep(100); if (!live()) return; }
+      if (ctx.state !== 'running') throw new Error('suspended');
+      if (t < ctx.currentTime + PRE / SG.sp + .05) {       /* 처음이거나 소리를 늦게 받았을 때 */
+        const first = !t; t = ctx.currentTime + .3; if (first && SG.dr) { for (let i = 0; i < 4; i++) sgHit(i ? 't' : 'k', t + i * b, i ? .26 : .42); SG.q.push({ t, len: 4 * b, L, h: 0, kind: 'ready' }); t += 4 * b; }
+      }
+      const half = buf.duration / 2;
+      for (let h = 0; h < 2; h++) {
+        SG.q.push({ t, len: 8 * b, L, h, kind: 'sing' }); sgDrum(t, b, 8);
+        if (SG.me) { sgVoice(buf, t, h * half, half); t += 8 * b; SG.q.push({ t, len: 8 * b, L, h, kind: 'me' }); sgDrum(t, b, 8); sgGuide(L, h, t, b); } else if (!h) sgVoice(buf, t, 0, buf.duration);
+        t += 8 * b;
+      }
+      if (L === from) requestAnimationFrame(() => sgDraw(no));
+      if (L + 1 < to) sgPage(Math.floor(Math.min(L + 3, to - 1) / PG)).catch(() => {});
+      while (live() && ctx.currentTime < t - 1.1) await sleep(110);
+      if (!live()) return; SG.src = SG.src.slice(-90);
+    }
+    while (live() && ctx.currentTime < t) await sleep(60);
+    if (live()) chantStop();
+  } catch (e) { if (live()) { chantStop(); toast(SGFAIL, 4200); } }
+}
+function sgDraw(no) {                                      /* 소리 시계에 맞춰 지금 읊는 글자를 표시한다 */
+  if (CT.no !== no) return; requestAnimationFrame(() => sgDraw(no));
+  const c = SG.ctx, now = c.currentTime - Math.min(.3, c.outputLatency || c.baseLatency || 0);
+  while (SG.q.length > 1 && now >= SG.q[1].t) SG.q.shift();
+  const Q = SG.q[0]; if (!Q || now < Q.t) return;
+  const col = Q.kind === 'ready' ? -1 : Math.min(7, Math.floor((now - Q.t) / (CHANT.beat / SG.sp)));
+  if (SG.now !== Q) {
+    const was = SG.now; SG.now = Q; SG.col = -2; SG.L = Q.L; const i = Q.L * 8;
+    if (Math.floor(Q.L / PG) !== ST.pg) { ST.pg = Math.floor(Q.L / PG); SEE.clear(); ST.cur = i; keepChart(); drawChart(); setWrite(i); $('chartCard').scrollIntoView({ block: 'start' }); } else if (!was || was.L !== Q.L) sgFollow(was, Q.L);
+    $('gpB').innerHTML = strip(Q.L, Q.h); $('dock').classList.toggle('me', Q.kind === 'me');
+    $('gpT').innerHTML = '<b>' + (Q.L + 1) + '구절</b> ' + (Q.kind === 'ready' ? '네 박 뒤에 시작해요' : Q.kind === 'me' ? '따라 하세요' : SG.me ? '들어 보세요' : LINES[Q.L].rd.split(' ')[Q.h]);
+  }
+  if (SG.col === col) return; SG.col = col;
+  $('gpB').querySelectorAll('span').forEach((s, k) => { s.classList.toggle('on', k === col); s.classList.toggle('past', k < col); });
+  const at = col < 0 ? -1 : Q.L * 8 + Q.h * 4 + (col >> 1); $('kana').querySelectorAll('.kc').forEach(k => k.classList.toggle('say', +k.dataset.i === at));
+}
+function sgFollow(was, L) {                                /* 앞 구절을 보고 있던 사람만 다음 구절로 따라 내려간다 */
+  const box = n => { const e = $('kana').querySelector('[data-l="' + n + '"]'); return e && e.getBoundingClientRect(); }, end = $('dock').getBoundingClientRect().top, seen = r => r && r.bottom > 40 && r.top < end - 40;
+  const a = was && box(was.L), r = box(L); if (!r || (was && !seen(a)) || (r.top >= 0 && r.bottom <= end)) return;
+  window.scrollTo({ top: Math.max(0, window.scrollY + r.top - Math.max(12, (end - r.height) / 2)), behavior: reduce() ? 'auto' : 'smooth' });
+}
+function sgStop() {
+  if (!SG.on) return; SG.on = false; const c = SG.ctx, src = SG.src, bus = SG.bus; SG.src = []; SG.q = []; SG.now = null;
+  try { bus.gain.setTargetAtTime(0, c.currentTime, .02); } catch (e) { /* 무시 */ }
+  setTimeout(() => { src.forEach(s => { try { s.stop(); } catch (e) { /* 이미 끝남 */ } }); try { bus.disconnect(); } catch (e) { /* 무시 */ } }, 130);
+  setTimeout(() => { if (!SG.on && c.state === 'running') c.suspend().catch(() => {}); }, 900);
+  if (SG.wl) { try { SG.wl.release().catch(() => {}); } catch (e) { /* 무시 */ } SG.wl = null; }
+  $('dock').classList.remove('sing', 'me');
+}
+function drawEum() {
+  chipOn($('cE'), ST.eum); $('cG').hidden = ST.eum !== 'g'; chipOn($('gSp'), String(SG.sp));
+  [['gDr', 'dr'], ['gMe', 'me']].forEach(a => { $(a[0]).classList.toggle('on', SG[a[1]]); $(a[0]).setAttribute('aria-pressed', SG[a[1]]); });
+}
+function initChant() {
+  const S = store('chant'); if (S) { if ([.8, 1, 1.25].includes(S.sp)) SG.sp = S.sp; SG.dr = S.dr !== false; SG.me = S.me === true; }
+  const turn = f => { const on = SG.on, L = SG.L, to = SG.to; chantStop(); f(); store('chant', { sp: SG.sp, dr: SG.dr, me: SG.me }); drawEum(); if (on) chant(L * 8, to * 8); };
+  $('gSp').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b && +b.dataset.v !== SG.sp) turn(() => { SG.sp = +b.dataset.v; }); });
+  $('gDr').addEventListener('click', () => turn(() => { SG.dr = !SG.dr; })); $('gMe').addEventListener('click', () => turn(() => { SG.me = !SG.me; }));
+  $('gpS').addEventListener('click', chantStop);
+  $('gpX').innerHTML = strip(0, 0) + strip(0, 1);
 }
 
 /* ════════════════════════════════════════════════════════════
